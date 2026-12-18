@@ -252,6 +252,31 @@
   .source-note { margin: 16px 2px 0; color: #8f7f79; font-size: 11.5px; line-height: 1.8; }
   .source-note a { color: #c9a09a; text-decoration: none; border-bottom: 1px dotted rgba(201, 160, 154, .5); }
 
+  /* ── 配色参考 ── */
+  .color-ref {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 44px;
+  }
+  .ref-text { flex: 1; min-width: 0; }
+  .ref-text p { margin: 0; font-size: 15px; color: #ddd2cc; line-height: 1.9; }
+  .ref-text p + p { margin-top: 10px; }
+  .ref-arrow { flex: 0 0 auto; width: 52px; height: 22px; color: var(--red-hi); }
+  .ref-figure { flex: 0 0 auto; width: min(300px, 40%); display: flex; flex-direction: column; gap: 10px; }
+  .ref-thumb { background: #fff; border-radius: 12px; padding: 10px; display: block; }
+  .ref-thumb img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .ref-dl { margin-top: 0; padding: 9px 12px; font-size: 12.5px; }
+  @media (max-width: 760px) {
+    .color-ref { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; }
+    .ref-figure { width: 100%; max-width: 320px; margin: 0 auto; }
+    .ref-arrow { transform: rotate(90deg); align-self: center; }
+  }
+
   footer {
     margin-top: 32px;
     text-align: center;
@@ -292,6 +317,25 @@
         <li><strong>片目系！！！</strong>遮住一只眼睛（左右无所谓）或者全部遮住。</li>
         <li><strong>铁打的兔耳</strong>，不要中间折下来很痛啊！！！特殊情况可以画全垂耳</li>
       </ol>
+    </section>
+
+    <section class="color-ref">
+      <div class="ref-text">
+        <p>发色瞳色参考。希望头发颜色绘制比游戏截图饱和度更高。</p>
+        <p>设定特性推荐您画亮纯暗灰。</p>
+      </div>
+      <svg class="ref-arrow" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h48"/><path d="M42 4l12 8-12 8"/>
+      </svg>
+      <div class="ref-figure">
+        <a class="ref-thumb" href="images/chibi-color-ref.webp" target="_blank" rel="noopener">
+          <img src="images/chibi-color-ref.webp" alt="洛伦佐 Q 版发色瞳色参考图" loading="lazy">
+        </a>
+        <a class="dl ref-dl" href="images/chibi-color-ref.webp" download="发色瞳色参考.webp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+          下载原图
+        </a>
+      </div>
     </section>
 
     <div class="section-head">
