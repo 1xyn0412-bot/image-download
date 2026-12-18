@@ -219,6 +219,39 @@
   .dl:hover { filter: brightness(1.1); }
   .dl svg { width: 15px; height: 15px; }
 
+  /* ── 武器 ── */
+  .weapon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) {
+    .weapon-grid { grid-template-columns: 1fr; }
+    .wcard.span-2 { grid-column: auto; }
+  }
+  .wcard {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .wcard:hover { transform: translateY(-3px); border-color: rgba(200, 50, 42, .6); }
+  .wcard.span-2 { grid-column: 1 / -1; }
+  .wthumb {
+    background: #000;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .wthumb.light { background: #fff; }
+  .wthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wmeta { padding: 15px 16px 17px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+  .wmeta h3 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .04em; }
+  .wmeta p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+  .source-note { margin: 16px 2px 0; color: #8f7f79; font-size: 11.5px; line-height: 1.8; }
+  .source-note a { color: #c9a09a; text-decoration: none; border-bottom: 1px dotted rgba(201, 160, 154, .5); }
+
   footer {
     margin-top: 32px;
     text-align: center;
@@ -309,6 +342,63 @@
         </div>
       </article>
     </div>
+
+    <div class="section-head" style="margin-top:46px;">
+      <h2>武器</h2>
+      <span>化身之镰优雅 · Exquisite Avatar's Scythe</span>
+    </div>
+
+    <div class="weapon-grid">
+      <article class="wcard span-2">
+        <a class="wthumb light" href="images/weapon-design.jpg" target="_blank" rel="noopener">
+          <img src="images/weapon-design.jpg" alt="化身之镰优雅 设计原画：正、侧、背三视图" loading="lazy">
+        </a>
+        <div class="wmeta">
+          <h3>设计原画</h3>
+          <div class="spec"><span>1920 × 1080</span><span>426 KB</span><span>JPG</span></div>
+          <p>最终幻想14 钐镰客武器 · 官方武器设计大赛最优秀赏作品</p>
+          <a class="dl" href="images/weapon-design.jpg" download="化身之镰优雅-设计原画.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+            下载原图
+          </a>
+        </div>
+      </article>
+
+      <article class="wcard">
+        <a class="wthumb" href="images/weapon-ingame-pose.jpg" target="_blank" rel="noopener">
+          <img src="images/weapon-ingame-pose.jpg" alt="化身之镰优雅 游戏内实拍：钐镰客持镰战斗姿态" loading="lazy">
+        </a>
+        <div class="wmeta">
+          <h3>游戏内实拍</h3>
+          <div class="spec"><span>3840 × 2160</span><span>1.3 MB</span><span>JPG</span></div>
+          <p>钐镰客持镰战斗姿态，红黑相间的镰刃与骸骨状长柄。</p>
+          <a class="dl" href="images/weapon-ingame-pose.jpg" download="化身之镰优雅-游戏内实拍.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+            下载原图
+          </a>
+        </div>
+      </article>
+
+      <article class="wcard">
+        <a class="wthumb" href="images/weapon-ingame-glow.jpg" target="_blank" rel="noopener">
+          <img src="images/weapon-ingame-glow.jpg" alt="化身之镰优雅 游戏内魔纹特效：拔刀时的红蓝魔纹" loading="lazy">
+        </a>
+        <div class="wmeta">
+          <h3>魔纹特效</h3>
+          <div class="spec"><span>3840 × 2160</span><span>1.4 MB</span><span>JPG</span></div>
+          <p>拔刀时镰头浮现红色与蓝色魔纹，镰刃发光。</p>
+          <a class="dl" href="images/weapon-ingame-glow.jpg" download="化身之镰优雅-魔纹特效.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+            下载原图
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <p class="source-note">
+      设计原画：<a href="https://jp.finalfantasyxiv.com/lodestone/topics/detail/81efc23736e71f129eafac05e822239837ebf15e" target="_blank" rel="noopener">FINAL FANTASY XIV 武器设计大赛结果发表（Lodestone）</a>
+      ｜ 游戏内截图：<a href="https://feli-can.com/glamour-avatars-scythe/" target="_blank" rel="noopener">Felicia's CandyBox</a>
+    </p>
 
     <footer>
       点击图片可放大预览 · 下载按钮直接保存 JPG 原文件 · 洛伦佐 LORENZO
