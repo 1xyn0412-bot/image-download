@@ -3,53 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>角色图 · 原图下载</title>
-<meta name="description" content="红发兔耳角色设定图 · 半身参考 / 三视图 / 兜帽版本 原图下载">
+<title>洛伦佐 LORENZO · 角色设定图</title>
+<meta name="description" content="洛伦佐 LORENZO 角色设定：一般通过钐镰客，帝国转职暗杀兵种。原图下载。">
 <style>
   :root {
-    --bg: #0f0d0c;
-    --panel: #1a1615;
-    --line: #2e2624;
-    --text: #f3ece8;
-    --muted: #a89a94;
+    --bg: #0e0c0b;
+    --bg-soft: #161211;
+    --panel: #1a1514;
+    --line: #2f2523;
+    --line-strong: #4a3531;
+    --text: #f2eae6;
+    --muted: #a99992;
     --red: #c8322a;
-    --red-hi: #e0443b;
+    --red-hi: #e25148;
+    --gold: #c9a063;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     min-height: 100vh;
     background:
-      radial-gradient(1100px 520px at 50% -10%, rgba(200, 50, 42, .22), transparent 62%),
-      var(--bg);
+      radial-gradient(1200px 560px at 50% -12%, rgba(200, 50, 42, .20), transparent 60%),
+      linear-gradient(180deg, #100d0c 0%, var(--bg) 36%, #0b0a09 100%);
     color: var(--text);
     font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
-    padding: 40px 20px 64px;
+    line-height: 1.7;
+    padding: 56px 20px 72px;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 34px; }
-  .kicker {
-    display: inline-block;
+  .wrap { max-width: 1160px; margin: 0 auto; }
+
+  /* ── 头部 ── */
+  .hero { text-align: center; margin-bottom: 44px; }
+  .hero h1 {
+    margin: 0;
+    font-family: "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: .06em;
+    font-size: clamp(38px, 6.4vw, 76px);
+  }
+  .hero h1 .zh { display: block; }
+  .hero h1 .en {
+    display: block;
+    margin-top: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: .34em;
+    font-weight: 400;
+    letter-spacing: .55em;
+    text-indent: .55em;
+    color: var(--muted);
+  }
+  .hero .tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: .12em;
+  }
+  .hero .tagline::before,
+  .hero .tagline::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red-hi));
+  }
+  .hero .tagline::after { transform: scaleX(-1); }
+
+  /* ── 设定正文 ── */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } }
+  .box {
+    background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .box h2 {
+    margin: 0 0 10px;
     font-size: 12px;
-    letter-spacing: .32em;
+    font-weight: 600;
+    letter-spacing: .3em;
     color: var(--red-hi);
-    border: 1px solid rgba(224, 68, 59, .4);
-    border-radius: 999px;
-    padding: 5px 14px;
-    margin-bottom: 16px;
   }
-  h1 { font-size: clamp(24px, 3.4vw, 36px); margin: 0 0 10px; letter-spacing: .04em; }
-  header p { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.7; }
+  .box p { margin: 0; font-size: 15px; color: #ddd2cc; }
+  .box p + p { margin-top: 8px; }
+  .box .em { color: var(--text); font-weight: 600; }
+
+  /* ── 在意点 ── */
+  .warn {
+    background:
+      linear-gradient(180deg, rgba(200, 50, 42, .10), rgba(200, 50, 42, .02)),
+      var(--panel);
+    border: 1px solid rgba(200, 50, 42, .38);
+    border-radius: 14px;
+    padding: 22px 24px 21px;
+    margin-bottom: 44px;
+  }
+  .warn h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red-hi);
+    letter-spacing: .08em;
+  }
+  .warn ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: warn-item;
+    display: grid;
+    gap: 11px;
+  }
+  .warn li {
+    counter-increment: warn-item;
+    position: relative;
+    padding-left: 36px;
+    font-size: 14.5px;
+    color: #ddd2cc;
+  }
+  .warn li::before {
+    content: counter(warn-item);
+    position: absolute;
+    left: 0;
+    top: .16em;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(200, 50, 42, .22);
+    border: 1px solid rgba(224, 81, 72, .55);
+    color: #f0c8c4;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .warn li strong { color: #fff; font-weight: 700; }
+
+  /* ── 图集 ── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: .1em;
+  }
+  .section-head span {
+    font-size: 11px;
+    letter-spacing: .28em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
   }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   .card {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -58,22 +186,17 @@
   .card:hover { transform: translateY(-3px); border-color: rgba(200, 50, 42, .6); }
   .thumb {
     background: #fff;
-    height: 300px;
+    height: 280px;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 12px;
   }
-  .thumb img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-  .meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .meta h2 { font-size: 17px; margin: 0; font-weight: 600; }
-  .spec { color: var(--muted); font-size: 12.5px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .spec span::before { content: "·"; margin-right: 10px; color: #5a4a44; }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .meta { padding: 15px 16px 17px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+  .meta h3 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .04em; }
+  .spec { color: var(--muted); font-size: 12px; display: flex; gap: 9px; flex-wrap: wrap; }
+  .spec span::before { content: "·"; margin-right: 9px; color: #5a4a44; }
   .spec span:first-child::before { content: none; margin: 0; }
   .dl {
     margin-top: auto;
@@ -82,43 +205,73 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 11px 14px;
+    border-radius: 9px;
     background: linear-gradient(180deg, var(--red-hi), var(--red));
     color: #fff;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    letter-spacing: .04em;
+    letter-spacing: .06em;
     box-shadow: 0 8px 20px -8px rgba(224, 68, 59, .7);
     transition: filter .15s ease;
   }
   .dl:hover { filter: brightness(1.1); }
-  .dl svg { width: 16px; height: 16px; }
+  .dl svg { width: 15px; height: 15px; }
+
   footer {
-    margin-top: 30px;
+    margin-top: 32px;
     text-align: center;
     color: var(--muted);
-    font-size: 12.5px;
-    line-height: 1.8;
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: .04em;
   }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="kicker">ORIGINAL FILES</div>
-      <h1>角色设定图 · 原图下载</h1>
-      <p>点击下方按钮即可下载对应原图，文件名与尺寸保持不变。</p>
+    <header class="hero">
+      <h1>
+        <span class="zh">洛伦佐</span>
+        <span class="en">LORENZO</span>
+      </h1>
+      <p class="tagline">一般通过钐镰客</p>
     </header>
+
+    <section class="intro">
+      <div class="box">
+        <h2>设定</h2>
+        <p>帝国转职暗杀兵种，下了班是性格内敛腼腆老实人。</p>
+        <p>似乎在老实本分的生活<span class="em">（真的吗？）</span></p>
+      </div>
+      <div class="box">
+        <h2>详述</h2>
+        <p>不会有太大情绪波动。</p>
+        <p>眼尾微微下垂，萌短脸。</p>
+      </div>
+    </section>
+
+    <section class="warn">
+      <h2>以下画错我会比较在意</h2>
+      <ol>
+        <li><strong>片目系！！！</strong>遮住一只眼睛（左右无所谓）或者全部遮住。</li>
+        <li><strong>铁打的兔耳</strong>不要中间折下来很痛啊！！！特殊情况可以画全垂耳</li>
+      </ol>
+    </section>
+
+    <div class="section-head">
+      <h2>设定图</h2>
+      <span>Original Files</span>
+    </div>
 
     <div class="grid">
       <article class="card">
         <a class="thumb" href="images/banshen-cankao.jpg" target="_blank" rel="noopener">
-          <img src="images/banshen-cankao.jpg" alt="半身参考：红发兔耳角色半身三视角">
+          <img src="images/banshen-cankao.jpg" alt="半身参考：洛伦佐半身三视角" loading="lazy">
         </a>
         <div class="meta">
-          <h2>半身参考</h2>
+          <h3>半身参考</h3>
           <div class="spec"><span>3187 × 1315</span><span>384 KB</span><span>JPG</span></div>
           <a class="dl" href="images/banshen-cankao.jpg" download="半身参考.jpg">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -129,10 +282,10 @@
 
       <article class="card">
         <a class="thumb" href="images/sanshitu.jpg" target="_blank" rel="noopener">
-          <img src="images/sanshitu.jpg" alt="三视图：红发兔耳角色全身正侧背三视角">
+          <img src="images/sanshitu.jpg" alt="三视图：洛伦佐全身正侧背三视角" loading="lazy">
         </a>
         <div class="meta">
-          <h2>三视图</h2>
+          <h3>三视图</h3>
           <div class="spec"><span>2485 × 1687</span><span>301 KB</span><span>JPG</span></div>
           <a class="dl" href="images/sanshitu.jpg" download="三视图.jpg">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -143,10 +296,10 @@
 
       <article class="card">
         <a class="thumb" href="images/doumao-banben.jpg" target="_blank" rel="noopener">
-          <img src="images/doumao-banben.jpg" alt="兜帽版本：戴黑色兜帽的红发兔耳角色半身像">
+          <img src="images/doumao-banben.jpg" alt="兜帽版本：洛伦佐戴黑色兜帽半身像" loading="lazy">
         </a>
         <div class="meta">
-          <h2>兜帽版本</h2>
+          <h3>兜帽版本</h3>
           <div class="spec"><span>812 × 1161</span><span>140 KB</span><span>JPG</span></div>
           <a class="dl" href="images/doumao-banben.jpg" download="兜帽版本.jpg">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -157,8 +310,7 @@
     </div>
 
     <footer>
-      点击图片可放大预览 · 下载按钮直接保存 JPG 原文件<br>
-      静态托管页面 · 长期可用
+      点击图片可放大预览 · 下载按钮直接保存 JPG 原文件 · 洛伦佐 LORENZO
     </footer>
   </div>
 </body>
